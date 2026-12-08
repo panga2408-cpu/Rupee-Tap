@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #060e1f;
+    color: #f8fafc;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10%) scale(0.75);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -35%) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -135%) scale(0.95);
+  }
+}
+
+@keyframes coin-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+@keyframes gold-pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 36px rgba(245, 196, 81, 0.42),
+      0 0 80px rgba(217, 155, 28, 0.24);
+  }
+  50% {
+    box-shadow:
+      0 0 54px rgba(255, 224, 138, 0.68),
+      0 0 110px rgba(245, 196, 81, 0.38);
+  }
+}
+
+.animate-float-point {
+  animation: float-up-fade 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-coin-ripple {
+  animation: coin-ripple 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-gold-glow {
+  animation: gold-pulse-glow 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-point {
+    animation-duration: 300ms;
+  }
+  .animate-coin-ripple,
+  .animate-gold-glow {
+    animation: none;
+  }
+}

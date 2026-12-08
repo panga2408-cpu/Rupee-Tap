@@ -1,0 +1,6 @@
+{
+  "name": "Rupee Tap — Gold Coin Clicker",
+  "description": "Mobile-friendly Tap to Earn gold coin clicker game with 5x boost and milestone reward.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
